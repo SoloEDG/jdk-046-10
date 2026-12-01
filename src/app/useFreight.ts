@@ -73,6 +73,7 @@ export function useFreight() {
     suggest: () => edit(current => current.order
       ? { ...current, plan: choosePlan(current.order, current.time, shipMass(current.cargoIds)) } : current),
     fuel: () => edit(refuel),
+    awardOccult: (amount: number) => edit(current => ({ ...current, credits: current.credits + amount })),
     reset: () => edit(() => initialSession),
     launch: () => {
       if (!forecast || flight) return;
